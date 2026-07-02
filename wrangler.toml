@@ -1,0 +1,6 @@
+name = "milk-cow-brand"
+main = "src/index.ts"
+compatibility_date = "2025-07-02"
+compatibility_flags = ["nodejs_compat"]
+
+assets = { directory = "./assets/" }

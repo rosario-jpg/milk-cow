@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Pastures Dairy · Pure, Natural, Wholesome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ Design Tokens ============ */
+  :root {
+    --paper: #FBF8F3;
+    --paper-rgb: 251,248,243;
+    --ink: #2C1810;
+    --ink-rgb: 44,24,16;
+    --cream: #F5EDE0;
+    --cream-dark: #E8DCCC;
+    --green-pasture: #5B7F5A;
+    --green-pasture-rgb: 91,127,90;
+    --green-light: #C5D6C5;
+    --amber: #C4956A;
+    --amber-light: #E8D5BC;
+    --warm-brown: #8B6F52;
+    --grey-warm: #A89888;
+    --grey-light: #E5DDD3;
+    --text-primary: #2C1810;
+    --text-secondary: #6B5A4E;
+    --text-helper: #A89888;
+    --border-subtle: #E5DDD3;
+    --border-strong: #C5B5A5;
+
+    /* Typography */
+    --sans: "Inter","Helvetica Neue","Helvetica","Arial",system-ui,-apple-system,sans-serif;
+    --serif: "Playfair Display","Georgia","Times New Roman",serif;
+
+    /* Spacing (8px base) */
+    --sp-3: 8px;
+    --sp-4: 12px;
+    --sp-5: 16px;
+    --sp-6: 24px;
+    --sp-7: 32px;
+    --sp-8: 40px;
+    --sp-9: 48px;
+    --sp-10: 64px;
+    --sp-11: 80px;
+    --sp-12: 96px;
+    --sp-13: 160px;
+
+    /* Motion */
+    --ease-prod: cubic-bezier(.2,0,.38,.9);
+    --ease-exp: cubic-bezier(.4,.14,.3,1);
+    --dur-slow: .7s;
+    --dur-mod: .4s;
+    --dur-fast: .24s;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    background: var(--paper);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    font-feature-settings: "ss01","cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ============ Navigation ============ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--sp-6) 5vw;
+    transition: background var(--dur-fast) var(--ease-prod), box-shadow var(--dur-fast) var(--ease-prod);
+  }
+  nav.scrolled {
+    background: rgba(var(--paper-rgb), .92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border-subtle);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -.02em;
+  }
+  .nav-logo span { color: var(--green-pasture); }
+  .nav-links {
+    display: flex;
+    gap: var(--sp-7);
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color var(--dur-fast) var(--ease-prod);
+  }
+  .nav-links a:hover { color: var(--green-pasture); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 10px 24px;
+    background: var(--green-pasture);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0;
+    transition: background var(--dur-fast) var(--ease-prod);
+  }
+  .nav-cta:hover { background: #4A6B49; }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .nav-toggle:focus-visible { outline: 2px solid var(--green-pasture); outline-offset: 4px; }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--green-pasture);
+    outline-offset: 2px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: transform var(--dur-fast) var(--ease-prod), opacity var(--dur-fast) var(--ease-prod);
+  }
+
+  /* ============ Hero Section ============ */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(44,24,16,.72) 0%,
+      rgba(44,24,16,.45) 50%,
+      rgba(44,24,16,.28) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 0 5vw;
+    max-width: 900px;
+  }
+  .hero-kicker {
+    font-family: var(--sans);
+    font-size: clamp(12px, .9vw, 16px);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    opacity: .7;
+    margin-bottom: var(--sp-6);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin-bottom: var(--sp-6);
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-weight: 300;
+    line-height: 1.5;
+    opacity: .85;
+    margin-bottom: var(--sp-9);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions {
+    display: flex;
+    gap: var(--sp-5);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 16px 36px;
+    background: var(--amber);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease-prod), transform var(--dur-fast) var(--ease-prod);
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: #B8875A;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 16px 36px;
+    border: 2px solid rgba(255,255,255,.5);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-prod), background var(--dur-fast) var(--ease-prod);
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,.1);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: var(--sp-8);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    color: rgba(255,255,255,.5);
+    font-size: 0.7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  .hero-scroll .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ============ Section Shared ============ */
+  section {
+    padding: var(--sp-13) 5vw;
+    position: relative;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--sp-11);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-kicker {
+    font-family: var(--sans);
+    font-size: clamp(11px, .8vw, 14px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--green-pasture);
+    margin-bottom: var(--sp-4);
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-5);
+  }
+  .section-desc {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* ============ Stats Bar ============ */
+  .stats {
+    background: var(--cream);
+    padding: var(--sp-10) 5vw;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-7);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    color: var(--green-pasture);
+    line-height: 1;
+    margin-bottom: var(--sp-3);
+  }
+  .stat-label {
+    font-size: clamp(0.8rem, 0.9vw, 0.95rem);
+    color: var(--text-secondary);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ Story Section ============ */
+  .story {
+    background: var(--paper);
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-11);
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .story-image {
+    position: relative;
+    overflow: hidden;
+  }
+  .story-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+  }
+  .story-image::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 120px;
+    height: 120px;
+    background: var(--paper);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  }
+  .story-text .section-title {
+    text-align: left;
+  }
+  .story-text .section-desc + .section-desc {
+    margin-top: var(--sp-5);
+  }
+  .story-signature {
+    margin-top: var(--sp-7);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+  .story-signature .line {
+    width: 40px;
+    height: 2px;
+    background: var(--green-pasture);
+  }
+  .story-signature .name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+
+  /* ============ Values Section ============ */
+  .values {
+    background: var(--cream);
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-7);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .value-card {
+    background: var(--paper);
+    padding: var(--sp-9) var(--sp-7);
+    text-align: center;
+    transition: transform var(--dur-mod) var(--ease-exp), box-shadow var(--dur-mod) var(--ease-exp);
+  }
+  .value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(44,24,16,.08);
+  }
+  .value-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--sp-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-light);
+    border-radius: 50%;
+    font-size: 1.6rem;
+  }
+  .value-card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: var(--sp-4);
+    color: var(--text-primary);
+  }
+  .value-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* ============ Products Section ============ */
+  .products {
+    background: var(--paper);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-7);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: var(--cream);
+    overflow: hidden;
+    transition: transform var(--dur-mod) var(--ease-exp), box-shadow var(--dur-mod) var(--ease-exp);
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(44,24,16,.1);
+  }
+  .product-card-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  .product-card-body {
+    padding: var(--sp-7);
+  }
+  .product-card-body .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--green-pasture);
+    font-weight: 600;
+    margin-bottom: var(--sp-3);
+  }
+  .product-card-body h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: var(--sp-3);
+    color: var(--text-primary);
+  }
+  .product-card-body p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  /* ============ Process Section ============ */
+  .process {
+    background: var(--cream);
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-7);
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: calc(12.5% + 32px);
+    right: calc(12.5% + 32px);
+    height: 1px;
+    background: var(--border-strong);
+  }
+  .process-step {
+    text-align: center;
+    position: relative;
+  }
+  .process-number {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--sp-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--green-pasture);
+    background: var(--paper);
+    border: 2px solid var(--green-pasture);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+  }
+  .process-step h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: var(--sp-3);
+    color: var(--text-primary);
+  }
+  .process-step p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  /* ============ Testimonial ============ */
+  .testimonial {
+    background: var(--green-pasture);
+    color: #fff;
+    text-align: center;
+    padding: var(--sp-12) 5vw;
+  }
+  .testimonial blockquote {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .testimonial .quote {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: var(--sp-6);
+    opacity: .92;
+  }
+  .testimonial .attribution {
+    font-size: 0.9rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    opacity: .7;
+  }
+
+  /* ============ Contact / Footer ============ */
+  .contact {
+    background: var(--paper);
+    padding-bottom: 0;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-11);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin-bottom: var(--sp-5);
+    color: var(--text-primary);
+  }
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-5);
+  }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-4);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .contact-detail .ico {
+    width: 20px;
+    text-align: center;
+    color: var(--green-pasture);
+    font-size: 1.1rem;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .form-group input,
+  .form-group textarea {
+    padding: 14px 16px;
+    border: 1px solid var(--border-subtle);
+    background: #fff;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--dur-fast) var(--ease-prod);
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-pasture);
+  }
+  .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  footer {
+    margin-top: var(--sp-11);
+    padding: var(--sp-8) 5vw;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    font-size: 0.85rem;
+    color: var(--text-helper);
+  }
+  footer .footer-links {
+    display: flex;
+    gap: var(--sp-6);
+    list-style: none;
+  }
+  footer .footer-links a {
+    text-decoration: none;
+    color: var(--text-helper);
+    transition: color var(--dur-fast) var(--ease-prod);
+  }
+  footer .footer-links a:hover {
+    color: var(--green-pasture);
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(var(--paper-rgb), .98);
+      backdrop-filter: blur(12px);
+      padding: var(--sp-6) 5vw;
+      border-top: 1px solid var(--border-subtle);
+      gap: var(--sp-5);
+    }
+
+    section { padding: var(--sp-11) 5vw; }
+    .story-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; gap: var(--sp-8); }
+
+    .hero-title { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6); }
+    .stat-number { font-size: 2.4rem; }
+
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  /* ============ Reveal Animation ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--dur-slow) var(--ease-exp), transform var(--dur-slow) var(--ease-exp);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .hero-scroll { animation: none; }
+    .value-card:hover, .product-card:hover { transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Navigation ============ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Green<span>Pastures</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="hero">
+  <img class="hero-bg" src="milk-cow.jpg" alt="Cows grazing on green pastures" loading="eager">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-kicker">Est. 1952 · Family Owned</p>
+    <h1 class="hero-title">Pure <em>&amp;</em> Natural<br>Since Day One</h1>
+    <p class="hero-sub">From our family farm to your table — wholesome dairy crafted with care, tradition, and respect for nature.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Our Range</a>
+      <a href="#story" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <a href="#stats" class="hero-scroll" aria-label="Scroll to statistics">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </a>
+</section>
+
+<!-- ============ Stats ============ -->
+<section class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-count="73">0</div>
+      <div class="stat-label">Years of Heritage</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-count="1200">0</div>
+      <div class="stat-label">Happy Cows</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-count="15">0</div>
+      <div class="stat-label">Million Litres / Year</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-count="98">0</div>
+      <div class="stat-label">% Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Story ============ -->
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-image reveal">
+      <img src="milk-cow.jpg" alt="Our dairy farm landscape" loading="lazy">
+    </div>
+    <div class="story-text">
+      <p class="section-kicker reveal">Our Heritage</p>
+      <h2 class="section-title reveal">Three Generations of Dairy Craft</h2>
+      <p class="section-desc reveal">Founded in 1952 by Harold and Margaret Greene, Green Pastures Dairy began with just a dozen cows and a dream. For over seven decades, our family has nurtured the land and our herd with unwavering dedication to quality over quantity.</p>
+      <p class="section-desc reveal">Today, the third generation carries that legacy forward — blending time-honored farming wisdom with sustainable modern practices. Every bottle tells the story of our rolling hills, our careful hands, and our promise of purity.</p>
+      <div class="story-signature reveal">
+        <div class="line"></div>
+        <span class="name">— The Greene Family</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Values ============ -->
+<section class="values" id="values">
+  <div class="section-header">
+    <p class="section-kicker reveal">What We Stand For</p>
+    <h2 class="section-title reveal">Our Core Values</h2>
+    <p class="section-desc reveal">Every decision we make is guided by these principles — because great dairy starts with integrity.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-icon" aria-hidden="true">🌿</div>
+      <h3>Grass-Fed &amp; Free</h3>
+      <p>Our cows roam freely on lush pastures, eating a natural diet of fresh grass and clover — no feedlots, no compromises.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon" aria-hidden="true">🤲</div>
+      <h3>Handcrafted Care</h3>
+      <p>Small-batch processing preserves the pure flavor and nutritional goodness that mass production cannot match.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon" aria-hidden="true">♻️</div>
+      <h3>Sustainable Stewardship</h3>
+      <p>From solar-powered facilities to regenerative grazing, we nurture the land that sustains us for future generations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Products ============ -->
+<section class="products" id="products">
+  <div class="section-header">
+    <p class="section-kicker reveal">From Our Farm</p>
+    <h2 class="section-title reveal">Our Products</h2>
+    <p class="section-desc reveal">Nature's finest, bottled and delivered with care — discover our range of premium dairy products.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <img class="product-card-image" src="milk-cow.jpg" alt="Fresh Whole Milk" loading="lazy">
+      <div class="product-card-body">
+        <span class="tag">Best Seller</span>
+        <h3>Farm-Fresh Whole Milk</h3>
+        <p>Creamy, unhomogenized whole milk with the cream line you remember. Pasteurized gently at low temperatures to preserve flavor.</p>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img class="product-card-image" src="milk-cow.jpg" alt="Artisan Butter" loading="lazy">
+      <div class="product-card-body">
+        <span class="tag">Artisan</span>
+        <h3>European-Style Butter</h3>
+        <p>Churned in small batches from cultured cream — 84% butterfat for an exceptionally rich, golden spread that elevates any dish.</p>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img class="product-card-image" src="milk-cow.jpg" alt="Aged Cheese" loading="lazy">
+      <div class="product-card-body">
+        <span class="tag">Aged</span>
+        <h3>Pasture Aged Gouda</h3>
+        <p>Aged 12 months in our cellar, this nutty, caramel-toned gouda reflects the terroir of our pastures in every bite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Process ============ -->
+<section class="process" id="process">
+  <div class="section-header">
+    <p class="section-kicker reveal">How It's Made</p>
+    <h2 class="section-title reveal">From Pasture to Pour</h2>
+    <p class="section-desc reveal">Our time-honored process ensures every drop meets the highest standard of quality and care.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="process-number">01</div>
+      <h3>Pasture Grazing</h3>
+      <p>Our herd grazes freely on rotation-managed pastures of ryegrass and clover, ensuring rich, flavorful milk.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">02</div>
+      <h3>Gentle Milking</h3>
+      <p>Stress-free milking in a calm environment. Milk travels less than 100 metres from cow to cooling tank.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">03</div>
+      <h3>Cold Separation</h3>
+      <p>Milk is gently separated and pasteurized at low temperatures (145°F / 63°C) to protect natural enzymes.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">04</div>
+      <h3>Bottled Fresh</h3>
+      <p>Glass-bottled within 24 hours and delivered direct to your doorstep — farm-fresh, never ultra-pasteurized.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Testimonial ============ -->
+<section class="testimonial">
+  <blockquote>
+    <p class="quote">"Green Pastures milk reminds me what real dairy tastes like — rich, creamy, and full of flavor. You can taste the care in every glass."</p>
+    <p class="attribution">— Sarah Mitchell, Chef &amp; Farm-to-Table Advocate</p>
+  </blockquote>
+</section>
+
+<!-- ============ Contact ============ -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <p class="section-kicker reveal">Get in Touch</p>
+    <h2 class="section-title reveal">We'd Love to Hear from You</h2>
+    <p class="section-desc reveal">Whether you're curious about our products, interested in a farm tour, or want to stock our dairy — reach out.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3 class="reveal">Visit Our Farm</h3>
+      <p class="reveal">We welcome visitors to our family farm. Schedule a tour, meet the herd, and taste the difference firsthand.</p>
+      <div class="contact-detail reveal">
+        <span class="ico" aria-hidden="true">📍</span>
+        <span>124 Meadow Lane, Springfield Valley, Green County</span>
+      </div>
+      <div class="contact-detail reveal">
+        <span class="ico" aria-hidden="true">📞</span>
+        <span>(555) 123-4567</span>
+      </div>
+      <div class="contact-detail reveal">
+        <span class="ico" aria-hidden="true">✉️</span>
+        <span>hello@greenpasturesdairy.com</span>
+      </div>
+      <div class="contact-detail reveal">
+        <span class="ico" aria-hidden="true">🕐</span>
+        <span>Farm Store: Mon–Sat, 8:00 AM – 6:00 PM</span>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your message! We\'ll be in touch soon.');">
+      <div class="form-group reveal">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+      </div>
+      <div class="form-group reveal">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+      </div>
+      <div class="form-group reveal">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message</button>
+    </form>
+  </div>
+  <footer>
+    <span>&copy; 2026 Green Pastures Dairy. All rights reserved.</span>
+    <ul class="footer-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </footer>
+</section>
+
+<!-- ============ Scripts ============ -->
+<script>
+(function() {
+  'use strict';
+
+  // --- Navbar scroll effect ---
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // --- Mobile nav toggle ---
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function() {
+    var isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  // Close on link click
+  links.addEventListener('click', function() {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+
+  // --- Reveal on scroll (IntersectionObserver) ---
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function(el) { observer.observe(el); });
+  } else {
+    // Fallback: show all immediately
+    reveals.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  // --- Count-up animation ---
+  var counted = false;
+  var countObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        var numbers = document.querySelectorAll('.stat-number[data-count]');
+        numbers.forEach(function(el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          if (isNaN(target)) return;
+          var duration = 1800;
+          var startTime = performance.now();
+          function step(now) {
+            var elapsed = now - startTime;
+            var progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = Math.round(eased * target);
+            el.textContent = current + (target >= 1000 ? '+' : '');
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = target + (target >= 1000 ? '+' : '');
+            }
+          }
+          requestAnimationFrame(step);
+        });
+        countObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  var statsSection = document.querySelector('.stats');
+  if (statsSection) countObserver.observe(statsSection);
+
+  // --- Smooth scroll offset for fixed nav ---
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        var offset = 80;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
